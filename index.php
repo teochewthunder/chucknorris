@@ -1,5 +1,5 @@
 <?php
-	$key = "xxx";
+	$key = "sk-xxx";
 	$org = "org-FUOhDblZb1pxvaY6YylF54gl";
 	$url = "https://api.openai.com/v1/chat/completions";  
 
@@ -15,10 +15,13 @@
 	$obj["content"] = "Give me a JSON object with one property. The property should be named 'fact'. Its value should be a string. This should be a Chuck Norris 'fact', relating either to internet, email or software. An Example would be 'Chuck Norris can divide by zero.'.";
 	$messages[] = $obj;
 		
-	$data = [];
-	$data["model"] = "gpt-3.5-turbo";
-	$data["messages"] = $messages;
-	$data["max_tokens"] = 500;
+    $data = [];
+    $data["model"] = "gpt-4o-mini";
+    $data["messages"] = $messages;
+    $data["max_tokens"] = 500;
+	$data["response_format"] = [
+	    "type" => "json_object"
+	]; 
 
 	$curl = curl_init($url);
 	curl_setopt($curl, CURLOPT_POST, 1);
@@ -85,8 +88,8 @@
 
 		<script>
 			$(document).ready(function() {
-				$( ".number" ).effect( "bounce", { times: 5}, 1000 );
-				$( ".fact" ).fadeIn(5000);
+				$(".number").effect("bounce", {times: 5}, 1000);
+				$(".fact").fadeIn(5000);
 			});
 		</script>
 	</head>
@@ -95,6 +98,6 @@
 		<div class="number">Fact #<?php echo rand(100, 100000); ?>:</div>
 		<br />
 		<div class="fact"><?php echo $fact; ?></div>
-		<div class="rip">R.I.P 19th March 2026</div>
+		<div class="rip">R.I.P 19<sup>th</sup> March 2026</div>
 	</body>
 </html>
